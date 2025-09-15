@@ -12,7 +12,7 @@ class ShowMarcas extends Component
 
     use WithPagination;
 
-    public $name = 'Nike';
+    public $name = '';
     public $status = '';
 
     public $marcaId;
@@ -70,9 +70,21 @@ class ShowMarcas extends Component
         $this->reset(['marcaId', 'name', 'status']);
     }
 
-    public function delete(Marca $marcas)
+    public function delete($id)
     {
+        $marca = Marca::findOrFail($id);
 
-        $marcas->delete();
+        if ($marca->submarcas()->exists()) {
+            $this->dispatchBrowserEvent('show-error', [
+                'message' => 'Não é possível excluir esta marca pois existem submarcas vinculadas a ela.'
+            ]);
+            return;
+        }
+
+        $marca->delete();
+
+        $this->dispatchBrowserEvent('show-success', [
+            'message' => 'Marca excluída com sucesso!'
+        ]);
     }
 }

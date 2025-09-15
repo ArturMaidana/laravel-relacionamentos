@@ -9,7 +9,7 @@ class SubCategoria extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'status'];
+    protected $fillable = ['name', 'status', 'categoria_id'];
 
 
     public function categoria(){

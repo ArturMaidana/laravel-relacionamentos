@@ -110,9 +110,12 @@
                                 >
                                     Editar
                                 </button>
-                                <button
+                                 <button
                                     wire:click.prevent="delete({{ $marca->id}})"
-                                    class="text-red-600 hover:text-red-900 transition-colors"
+                                    class="text-red-600 hover:text-red-900 transition-colors {{ $marca->submarcas()->exists() ? 'opacity-50 cursor-not-allowed' : '' }}"
+                                    @if($marca->submarcas()->exists())
+                                    title="Não é possível excluir: existem submarcas vinculadas"
+                                    @endif
                                 >
                                     Excluir
                                 </button>

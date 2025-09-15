@@ -11,5 +11,12 @@ class Marca extends Model
 
     protected $fillable = ['name', 'status'];
 
+    public function submarcas(){
+        return $this->hasMany(SubMarca::class);
+    }
+
+    public function produtos(){
+        return $this->hasMany(Produto::class);
+    }
 
 }

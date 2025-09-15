@@ -12,7 +12,7 @@ class ShowCategorias extends Component
 
     use WithPagination;
 
-    public $name = 'Alimento';
+    public $name = '';
 
     public $status = '';
 
@@ -80,9 +80,28 @@ class ShowCategorias extends Component
         $this->reset(['categoriaId', 'name','status']);
     }
 
-    public function delete(Categoria $categoria)
+    // public function delete(Categoria $categoria)
+    // {
+
+    //     $categoria->delete();
+    // }
+
+
+      public function delete($id)
     {
+        $categoria = Categoria::findOrFail($id);
+
+        if ($categoria->subcategorias()->exists()) {
+            $this->dispatchBrowserEvent('show-error', [
+                'message' => 'Não é possível excluir esta marca pois existem submarcas vinculadas a ela.'
+            ]);
+            return;
+        }
 
         $categoria->delete();
+
+        $this->dispatchBrowserEvent('show-success', [
+            'message' => 'Marca excluída com sucesso!'
+        ]);
     }
 }

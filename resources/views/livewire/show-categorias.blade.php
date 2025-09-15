@@ -110,9 +110,13 @@
                                 >
                                     Editar
                                 </button>
+
                                 <button
-                                    wire:click.prevent="delete({{ $categoria->id }})"
-                                    class="text-red-600 hover:text-red-900 transition-colors"
+                                    wire:click.prevent="delete({{ $categoria->id}})"
+                                    class="text-red-600 hover:text-red-900 transition-colors {{ $categoria->subcategorias()->exists() ? 'opacity-50 cursor-not-allowed' : '' }}"
+                                    @if($categoria->subcategorias()->exists())
+                                    title="Não é possível excluir: existem subcategoria vinculadas"
+                                    @endif
                                 >
                                     Excluir
                                 </button>
@@ -132,4 +136,5 @@
         @endif
 
     </div>
+
 </div>

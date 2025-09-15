@@ -1,9 +1,10 @@
 <?php
 
 use App\Http\Livewire\ShowCategorias;
-use App\Http\Livewire\ShowTweets;
 use App\Http\Livewire\ShowMarcas;
+use App\Http\Livewire\ShowProdutos;
 use App\Http\Livewire\ShowSubCategorias;
+use App\Http\Livewire\ShowSubMarcas;
 use App\Http\Livewire\User\UploadPhoto;
 use App\Models\{
     User,
@@ -21,6 +22,14 @@ Route::any('/marcas', ShowMarcas::class)
 
 Route::any('/sub-categorias', ShowSubCategorias::class)
             ->name('sub.index')
+            ->middleware('auth');
+
+Route::any('/produtos', ShowProdutos::class)
+            ->name('produtos.index')
+            ->middleware('auth');
+
+Route::any('/sub-marcas', ShowSubMarcas::class)
+            ->name('submarcas.index')
             ->middleware('auth');
 
 Route::any('/categorias', ShowCategorias::class)

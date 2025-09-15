@@ -14,4 +14,8 @@ class Categoria extends Model
     public function subcategorias(){
         return $this->hasMany(SubCategoria::class);
     }
+
+    public function produtos(){
+        return $this->belongsTo(Produto::class);
+    }
 }
