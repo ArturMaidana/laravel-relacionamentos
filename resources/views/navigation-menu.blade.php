@@ -27,7 +27,7 @@
                     </x-nav-link>
                 </div>
                 <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
-                    <x-nav-link href="{{ route('subcategorias.index') }}" :active="request()->routeIs('dashboard')">
+                    <x-nav-link href="{{ route('sub.index') }}" :active="request()->routeIs('dashboard')">
                         {{ __('SubCategorias') }}
                     </x-nav-link>
                 </div>

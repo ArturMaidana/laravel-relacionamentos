@@ -31,6 +31,7 @@ class ShowSubCategorias extends Component
         'status.in' => 'Status inválido.',
     ];
 
+
     public function render()
     {
         $subcategorias = SubCategoria::with('categoria')->latest()->paginate(10);

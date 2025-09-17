@@ -21,14 +21,17 @@ class SubCategoriaController extends Controller
 
     public function index()
     {
-
-        return SubCategoriaResource::collection(SubCategoria::all());
+    return SubCategoriaResource::collection(
+        SubCategoria::with('categoria')->get()
+    );
     }
 
     public function show(SubCategoria $subcategoria)
-    {
-        return new SubCategoriaResource($subcategoria);
-    }
+{
+    return new SubCategoriaResource(
+        $subcategoria->load('categoria')
+    );
+}
 
 
     public function store(Request $request)

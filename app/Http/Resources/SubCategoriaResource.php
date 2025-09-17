@@ -7,19 +7,19 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class SubCategoriaResource extends JsonResource
 {
-    /**
-     * Transform the resource into an array.
-     *
-     * @return array<string, mixed>
-     */
-    public function toArray(Request $request): array
+    public function toArray($request): array
     {
-       return [
+        return [
+            'id' => $this->id,
             'name' => $this->name,
             'status' => $this->status,
             'categoria_id' => $this->categoria_id,
-            'created_at' => $this->created_at?->toDateTimeString(),
-            'updated_at' => $this->updated_at?->toDateTimeString(),
+            'categoria' => $this->whenLoaded('categoria', function () {
+                return [
+                    'id' => $this->categoria->id,
+                    'name' => $this->categoria->name,
+                ];
+            }),
         ];
     }
 }
