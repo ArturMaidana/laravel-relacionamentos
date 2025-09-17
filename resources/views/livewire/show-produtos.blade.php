@@ -39,8 +39,14 @@
                         <input
                             type="text"
                             id="amount"
-                            wire:model="amount"
-                            placeholder="0.00"
+                            wire:model.defer="amount"
+                            placeholder="0,00"
+                            x-data="{ formatPrice(event) {
+                                let value = event.target.value.replace(/\D/g, '');
+                                let formatted = (parseFloat(value) / 100).toFixed(2).replace('.', ',');
+                                event.target.value = formatted;
+                            }}"
+                            x-on:input="formatPrice"
                             class="w-full p-3 bg-gray-700 border border-gray-600 text-black rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all"
                         />
                         @error('amount')
@@ -95,7 +101,7 @@
                     <label for="description" class="block text-sm font-bold text-green-500 mb-2">Descrição</label>
                     <textarea
                         id="description"
-                        wire:model="description"
+                        wire:model.defer="description"
                         rows="4"
                         placeholder="Digite a descrição do produto"
                         class="w-full p-3 bg-gray-700 border border-gray-600 text-black rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all"

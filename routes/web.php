@@ -16,13 +16,13 @@ Route::get('/upload', UploadPhoto::class)
             ->name('upload.photo.user')
             ->middleware('auth');
 
-Route::any('/marcas', ShowMarcas::class)
-            ->name('marcas.index')
-            ->middleware('auth');
+// Route::any('/marcas', ShowMarcas::class)
+//             ->name('marcas.index')
+//             ->middleware('auth');
 
-Route::any('/sub-categorias', ShowSubCategorias::class)
-            ->name('sub.index')
-            ->middleware('auth');
+// Route::any('/sub-categorias', ShowSubCategorias::class)
+//             ->name('sub.index')
+//             ->middleware('auth');
 
 Route::any('/produtos', ShowProdutos::class)
             ->name('produtos.index')
@@ -32,9 +32,9 @@ Route::any('/sub-marcas', ShowSubMarcas::class)
             ->name('submarcas.index')
             ->middleware('auth');
 
-Route::any('/categorias', ShowCategorias::class)
-            ->name('categorias.index')
-            ->middleware('auth');
+// Route::any('/categorias', ShowCategorias::class)
+//             ->name('categorias.index')
+//             ->middleware('auth');
 
 
 

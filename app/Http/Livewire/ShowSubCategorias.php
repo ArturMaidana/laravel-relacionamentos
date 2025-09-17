@@ -13,20 +13,22 @@ class ShowSubCategorias extends Component
 
     public $name = '';
     public $status = '';
-    public $subcategoriaId;
-    public $categoria_id = '';
+    public $subcategoriaId = null;
+    public $categoria_id = [];
 
     protected $rules = [
-        'name' => 'required|min:3|max:255',
-        'status' => 'required|in:1,0',
         'categoria_id' => 'required|exists:categorias,id',
+        'name' => 'required|min:3|max:280',
+        'status' => 'required|in:1,0',
     ];
 
     protected $messages = [
-        'status.required' => 'Selecione um status antes de continuar.',
-        'status.in' => 'Selecione uma opção válida.',
-        'categoria_id.required' => 'Selecione uma categoria antes de continuar.',
-        'categoria_id.exists' => 'Categoria selecionada é inválida.',
+        'categoria_id.required' => 'A categoria é obrigatória.',
+        'name.required' => 'O nome da subcategoria é obrigatório.',
+        'name.min' => 'O nome deve ter pelo menos 3 caracteres.',
+        'name.max' => 'O nome não pode ter mais de 280 caracteres.',
+        'status.required' => 'O status é obrigatório.',
+        'status.in' => 'Status inválido.',
     ];
 
     public function render()
