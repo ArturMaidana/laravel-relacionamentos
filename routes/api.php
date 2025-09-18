@@ -4,14 +4,18 @@ use App\Http\Controllers\Api\CategoriaController;
 use App\Http\Controllers\Api\MarcaController;
 use App\Http\Controllers\Api\ProdutoController;
 use App\Http\Controllers\Api\SubCategoriaController;
-use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Api\AuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-
+Route::post('/login', [AuthController::class, 'login'])->name('auth.login');
 
 // Rotas protegidas (com autenticação Sanctum)
 Route::group(['middleware' => ['auth:sanctum']], function () {
+
+    Route::post('/logout', [AuthController::class, 'logout'])->name('auth.logout');
+
+
     Route::get('/marcas', [MarcaController::class, 'index'])->name('marcas.index');
     Route::get('/marcas/{marca}', [MarcaController::class, 'show'])->name('marcas.show');
     Route::post('/marcas', [MarcaController::class, 'store'])->name('marcas.store');

@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api;
 
+use App\Http\Controllers\Controller;
 use App\Traits\HttpResponses;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -18,6 +19,15 @@ class AuthController extends Controller
             ]);
         }
         return $this->response('Not Authorized', 403);
+
+
+    }
+
+    public function logout(Request $request){
+
+        $request->user()->currentAccessToken()->delete();
+
+        return $this->response('Token Revoked', 200);
 
 
     }

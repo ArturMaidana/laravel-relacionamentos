@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\ProdutosResource;
+use App\Http\Resources\ProdutoResource;
 use App\Models\Produto;
 use App\Traits\HttpResponses;
 use Illuminate\Http\Request;
@@ -31,12 +31,12 @@ use HttpResponses;
 
     public function index()
     {
-        return ProdutosResource::collection(Produto::all());
+        return ProdutoResource::collection(Produto::all());
     }
 
     public function show(Produto $produto)
     {
-        return new ProdutosResource($produto);
+        return new ProdutoResource($produto);
     }
 
 
@@ -62,7 +62,7 @@ use HttpResponses;
         $created = Produto::create($validator->validate());
 
         if($created){
-            return $this->response('Produto Created', 200, new ProdutosResource(
+            return $this->response('Produto Created', 200, new ProdutoResource(
                 $created
             ));
         }
@@ -102,7 +102,7 @@ use HttpResponses;
         ]);
 
         if($updated){
-            return $this->response('Produto Updated', 200, new ProdutosResource($produto));
+            return $this->response('Produto Updated', 200, new ProdutoResource($produto));
         }
 
         return $this->error('Produto not updated', 400);
